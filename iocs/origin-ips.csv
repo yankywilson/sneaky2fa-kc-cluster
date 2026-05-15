@@ -1,0 +1,31 @@
+ip,asn,provider,location,first_observed,tier,role,notes
+173.208.194.203,32097,WholeSale Internet,"Kansas City, MO",2023-10-03,landing_anchor,phishing_kit_landing,Anchor host - 2+ years continuous operation. 100+ historical FQDNs across 14+ TLDs. Mapped to 18 Cloudflare edges (vs 1-5 for typical operator FQDN). Likely central auth/API endpoint.
+173.208.204.194,32097,WholeSale Internet,"Kansas City, MO",2026-03-05,backend_dovecot,credential_exfil_backend,Dovecot block - POP3/IMAP on 110/995/143/993. Newer BIND build (el8_10) than landing tier (el8_8). High-value takedown target.
+173.208.204.195,32097,WholeSale Internet,"Kansas City, MO",2026-03-05,backend_dovecot,credential_exfil_backend,Dovecot block - POP3/IMAP on 110/995/143/993.
+173.208.204.196,32097,WholeSale Internet,"Kansas City, MO",2026-03-05,backend_dovecot,credential_exfil_backend,Dovecot block - POP3/IMAP on 110/995/143/993.
+173.208.204.197,32097,WholeSale Internet,"Kansas City, MO",2026-03-05,backend_dovecot,credential_exfil_backend,Dovecot block - POP3/IMAP on 110/995/143/993.
+173.208.204.198,32097,WholeSale Internet,"Kansas City, MO",2026-03-05,backend_dovecot,credential_exfil_backend,Dovecot block - was clipartmax.com 2021 then dormant until operator stood up March 2026. xzy.hbfsojlo.cyou observed.
+63.141.243.94,33387,NOCIX,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+63.141.248.53,33387,NOCIX,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+142.54.179.204,33387,NOCIX,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+142.54.180.43,33387,NOCIX,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+142.54.181.115,33387,NOCIX,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+142.54.185.131,33387,NOCIX,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+192.151.145.179,33387,NOCIX,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+192.187.98.196,33387,NOCIX,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+192.187.112.117,33387,NOCIX,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+198.204.252.133,33387,NOCIX,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+69.30.245.163,32097,WholeSale Internet,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+173.208.184.172,32097,WholeSale Internet,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+173.208.187.93,32097,WholeSale Internet,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+208.110.70.99,32097,WholeSale Internet,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+208.110.70.100,32097,WholeSale Internet,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+208.110.73.245,32097,WholeSale Internet,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+208.110.82.165,32097,WholeSale Internet,"Kansas City, MO",2026-05-13,landing,phishing_kit_landing,
+173.208.155.123,32097,WholeSale Internet,"Kansas City, MO",2024-2026,landing,phishing_kit_landing,rDNS: nationaired.com - sibling cluster identifier
+192.187.101.243,33387,NOCIX,"Kansas City, MO",2024-2026,landing,phishing_kit_landing,rDNS: grolstackkill.com - sibling cluster identifier
+69.197.191.91,32097,WholeSale Internet,"Kansas City, MO",2024-2026,landing,phishing_kit_landing,rDNS: headwaystate.com - sibling cluster identifier
+# NOTE: Full 117-host enumeration is available via Censys query in queries/censys.md
+# Distribution: NOCIX AS33387 (57 hosts), WholeSale Internet AS32097 (60 hosts)
+# All hosts share deployment cert SHA-256: a4fe2ef38b560fad6322d481863709e87cdb17bb82bfe56d375afbb5ce222067
+# This file shows a representative subset including all 5 backend hosts, the anchor host, and the 3 rDNS sibling-cluster hosts. Run the Censys query to get the current complete list.

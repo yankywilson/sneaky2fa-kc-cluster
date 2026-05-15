@@ -1,0 +1,33 @@
+parent_zone,tld,first_observed_in_window,pattern,notes
+sgraphvocics.vu,vu,2026-05-11,12-char nonsense English,Sample observation - active phishing campaign
+bkwbuhte.vu,vu,2026-05-13,8-char random consonant,Anchor host parent zone
+caduhmoq.vu,vu,2026-05-13,8-char random consonant,
+dwaqnuot.vu,vu,2026-05-13,8-char random consonant,
+ftllcgdj.vu,vu,2026-05-13,8-char random consonant,
+nwcemcrt.vu,vu,2026-05-13,8-char random consonant,
+oqppjkgy.vu,vu,2026-05-13,8-char random consonant,
+pyvjfjgj.vu,vu,2026-05-13,8-char random consonant,
+sxhmbghq.vu,vu,2026-05-13,8-char random consonant,
+vqywqumm.vu,vu,2026-05-13,8-char random consonant,
+wckxqpol.vu,vu,2026-05-13,8-char random consonant,
+xxxsdmaj.vu,vu,2026-05-13,8-char random consonant,
+gucccazu.cyou,cyou,2026-05-13,8-char random consonant,
+hbdplaju.cyou,cyou,2026-05-13,8-char random consonant,
+hbfsojlo.cyou,cyou,2026-04-17,8-char random consonant,Backend tier - xzy.hbfsojlo.cyou resolves to 173.208.204.198
+llrvyefz.cyou,cyou,2026-05-13,8-char random consonant,
+mrtbecxb.cyou,cyou,2026-05-13,8-char random consonant,
+objuiinr.cyou,cyou,2026-05-13,8-char random consonant,
+qbtbrvig.cyou,cyou,2026-05-13,8-char random consonant,
+sansdigmgroup.vu,vu,2026-05-13,multi-word concatenation,Multi-word concat naming variant (newer pattern)
+crholdaings.vu,vu,2026-05-13,multi-word concatenation,
+estmentbmjplan.vu,vu,2026-05-13,multi-word concatenation,
+cascobgfwaylines.vu,vu,2026-05-13,multi-word concatenation,
+avisbudgetgrormqup.vu,vu,2026-05-14,multi-word concatenation,
+mllsnvbinc.vu,vu,2026-05-14,multi-word concatenation,
+maocftrixinteriordesign.vu,vu,2026-05-13,multi-word concatenation,
+tradixyly.cfd,cfd,2026-05-13,multi-word naming,
+# Notes:
+# - 8-char random consonant is the dominant pattern (modern era 2025-2026)
+# - Multi-word concatenation appearing in May 2026 suggests possible new naming convention emerging
+# - These zones rotate every 24-72 hours - expect this list to be partially stale within days
+# - For current zones, re-run rDNS pivots from urlscan and ANY.RUN classifier queries (see methodology/)

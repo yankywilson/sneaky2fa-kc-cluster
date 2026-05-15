@@ -1,0 +1,65 @@
+parent_zone,tld,first_observed,source,pattern_notes
+# === 2023 Q4 - Operator activity earliest visibility (word-based naming era) ===
+vpurtqwl.top,top,2023-10-03,passive_dns_anchor,first observed FQDN on anchor host
+ktempowig.top,top,2023-10-25,passive_dns_anchor,word-based naming
+oniongrrq.top,top,2023-11-02,passive_dns_anchor,word-based naming
+picword.top,top,2023-12-26,passive_dns_anchor,word-based naming
+# === 2024 - TLD diversification begins ===
+cxjcolony.top,top,2024-01-02,passive_dns_anchor,word-based naming
+cdaquit.top,top,2024-01-04,passive_dns_anchor,word-based naming
+nukwsxqp.top,top,2024-01-30,passive_dns_anchor,8-char random consonant (emerging pattern)
+ksxzhkzj.top,top,2024-03-25,passive_dns_anchor,8-char random consonant
+wlbzzzxv.top,top,2024-03-25,passive_dns_anchor,8-char random consonant
+wdnvtuqd.top,top,2024-03-27,passive_dns_anchor,8-char random consonant
+xzesuqwo.shop,shop,2024-04-30,passive_dns_anchor,first .shop zone (TLD diversification)
+kybnjlwx.shop,shop,2024-04-30,passive_dns_anchor,8-char random consonant
+mvvkhvck.shop,shop,2024-05-14,passive_dns_anchor,
+igcqxjja.shop,shop,2024-06-04,passive_dns_anchor,
+nmpyxmhl.top,top,2024-06-12,passive_dns_anchor,
+ynwnrmbt.top,top,2024-06-12,passive_dns_anchor,
+mcdvbhon.top,top,2024-08-07,passive_dns_anchor,
+zdadpmwu.shop,shop,2024-12-25,passive_dns_anchor,
+jlfhnzbl.shop,shop,2024-12-25,passive_dns_anchor,
+# === 2025 - Major TLD portfolio expansion ===
+teqlbvwg.xyz,xyz,2025-02-21,passive_dns_anchor,first .xyz - new TLD
+fqswrtdh.uno,uno,2025-02-21,passive_dns_anchor,first .uno - new TLD
+ghhawaeh.uno,uno,2025-03-05,passive_dns_anchor,
+yaigcxqr.my,my,2025-03-08,passive_dns_anchor,first .my zone
+qvdqttio.club,club,2025-03-12,passive_dns_anchor,first .club zone
+ffaasxwv.click,click,2025-05-28,passive_dns_anchor,first .click zone
+hwbsywgx.click,click,2025-05-28,passive_dns_anchor,
+rpuwmzpe.cyou,cyou,2025-08-20,passive_dns_anchor,first .cyou zone
+tgyrzqgd.cyou,cyou,2025-08-20,passive_dns_anchor,
+fzkdwqbo.cloud,cloud,2025-10-01,passive_dns_anchor,first .cloud zone
+skapfyks.icu,icu,2025-10-04,passive_dns_anchor,first .icu zone
+czobedau.biz,biz,2025-10-15,passive_dns_anchor,first .biz zone
+# === 2026 - Backend tier activation ===
+trbsppaq.shop,shop,2026-03-24,passive_dns_backend,backend tier hosting begins
+tmllfres.cyou,cyou,2026-03-05,passive_dns_backend,
+zsgssuok.my,my,2026-03-05,passive_dns_backend,
+omojsats.my,my,2026-03-05,passive_dns_backend,
+ljzihxzo.shop,shop,2026-03-05,passive_dns_backend,
+tyylyscr.beauty,beauty,2026-03-05,passive_dns_backend,first .beauty TLD - new TLD
+hbfsojlo.cyou,cyou,2026-04-17,passive_dns_backend,xzy.hbfsojlo.cyou observed on 173.208.204.198
+# === rDNS sibling-cluster zones (.top dominant) ===
+# Source: urlscan pivots on rDNS strings nationaired.com / grolstackkill.com / headwaystate.com
+# This is a representative subset of 121 historical zones; see methodology for full pivot
+fltmfmrg.top,top,2024,urlscan_rdns_pivot,from nationaired.com cluster
+qcfxdlnx.top,top,2024,urlscan_rdns_pivot,from nationaired.com cluster
+mcnawdbv.top,top,2024,urlscan_rdns_pivot,from nationaired.com cluster
+ldocfzsy.shop,shop,2024,urlscan_rdns_pivot,from nationaired.com cluster
+hahtgcjl.shop,shop,2024,urlscan_rdns_pivot,from nationaired.com cluster
+wagztmeu.shop,shop,2024,urlscan_rdns_pivot,from nationaired.com cluster
+ablockfsk.top,top,2023,urlscan_rdns_pivot,from grolstackkill.com cluster (~3 years old)
+qcleverlfa.top,top,2023,urlscan_rdns_pivot,from grolstackkill.com cluster
+ealmondedn.top,top,2024,urlscan_rdns_pivot,word-based dictionary naming (operator era)
+ecushionekh.top,top,2024,urlscan_rdns_pivot,word-based dictionary naming
+ybiscuittht.top,top,2024,urlscan_rdns_pivot,word-based dictionary naming
+whamsterprh.top,top,2024,urlscan_rdns_pivot,word-based dictionary naming
+ieuuikbp.top,top,2024,urlscan_rdns_pivot,from headwaystate.com cluster
+peshfipt.top,top,2024,urlscan_rdns_pivot,from headwaystate.com cluster
+# Naming convention evolution observed across these zones:
+# 2023-2024: word-based dictionary names (sailor, interest, hamster, biscuit, cushion, etc.)
+# 2024-2025: transitional - mixed dictionary and random
+# 2025-2026: pure random 8-char consonant strings (modern DGA-style)
+# 20-TLD operator portfolio: .top .shop .cyou .vu .icu .club .my .click .lol .cfd .pw .sbs .lat .site .xyz .cloud .uno .biz .beauty

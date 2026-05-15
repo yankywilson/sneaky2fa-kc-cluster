@@ -1,0 +1,373 @@
+{
+  "type": "bundle",
+  "id": "bundle--7f3a9c10-1b2c-4d5e-8f90-000000000001",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--analyst-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "name": "Sneaky2FA KC Cluster Analysis",
+      "identity_class": "individual",
+      "description": "Independent OSINT researcher. All findings derived from public OSINT sources only."
+    },
+    {
+      "type": "intrusion-set",
+      "spec_version": "2.1",
+      "id": "intrusion-set--sneaky2fa-kc-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA Kansas City Operator",
+      "description": "Long-running Sneaky2FA AiTM phishing-as-a-service operator running 117 templated origin servers across NOCIX (AS33387) and WholeSale Internet (AS32097) hosting in Kansas City, Missouri. Active since at least October 2023. Uses two-tier infrastructure: disposable random-naming tier-1 landing FQDNs across 20 cheap TLDs, plus tier-2 .com lure domains acquired via both fresh registration and aged-domain takeover. Targets enterprise and government sectors.",
+      "first_seen": "2023-10-03T00:00:00.000Z",
+      "last_seen": "2026-05-14T00:00:00.000Z",
+      "resource_level": "team",
+      "primary_motivation": "financial-gain",
+      "goals": [
+        "Microsoft 365 credential and session-cookie theft",
+        "Enterprise mailbox compromise for BEC follow-on",
+        "Persistent access to compromised tenants"
+      ]
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--sneaky2fa-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA",
+      "description": "AiTM phishing-as-a-service kit. Originally documented by Sekoia TDR in January 2025 with operator-side Sneaky Log Telegram channel. Cloudflare-fronted with ECH, Outlook-themed kit templating, browser-fingerprint pre-validation, two distinctive URL parameter schemas (link/tag/weight/age/brand/fingerprint and space/map/layer/projection/nonce).",
+      "is_family": true,
+      "malware_types": ["credential-exploitation", "phishing-kit"],
+      "external_references": [
+        {
+          "source_name": "Sekoia",
+          "url": "https://blog.sekoia.io/sneaky2fa-an-aitm-phishing-kit-distributed-via-telegram",
+          "description": "Original Sneaky2FA documentation (January 2025)"
+        }
+      ]
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--anchor-host-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA KC Anchor Host",
+      "description": "Operator anchor host. 2+ years continuous operation since 2023-10-03. 100+ historical operator FQDNs across 14+ TLDs. Maps to 18 distinct Cloudflare edge IPs. Likely central auth/API endpoint.",
+      "infrastructure_types": ["command-and-control", "hosting-malware"],
+      "first_seen": "2023-10-03T00:00:00.000Z",
+      "last_seen": "2026-05-14T00:00:00.000Z"
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--backend-tier-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA KC Credential-Exfil Backend Tier",
+      "description": "5-host block running Dovecot (POP3/IMAP) in addition to the standard operator template. Activated March 2026. Credential-exfiltration backend distinct from AiTM landing tier. Newer BIND build (el8_10) than landing tier (el8_8). Single FQDN binding per host. Highest-value disruption target.",
+      "infrastructure_types": ["command-and-control", "exfiltration"],
+      "first_seen": "2026-03-05T00:00:00.000Z",
+      "last_seen": "2026-05-14T00:00:00.000Z"
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--landing-cluster-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA KC Landing-Tier Cluster",
+      "description": "112-host AiTM kit landing-tier cluster. NOCIX AS33387 (57 hosts) + WHSI AS32097 (55 hosts after subtracting 5 backend hosts). All share deployment cert SHA-256 a4fe2ef38b560fad6322d481863709e87cdb17bb82bfe56d375afbb5ce222067. Templated stack: Webmin/MiniServ/1.861 on 20000, Postfix on 25/465/587, BIND 9.11 on 53, Apache 2.4 + PHP 7.4.33 on 80/443, OpenSSH 8.0 (HASSH 686e20b21417c07a18d6311d1e29dacb).",
+      "infrastructure_types": ["hosting-malware"],
+      "first_seen": "2023-10-03T00:00:00.000Z",
+      "last_seen": "2026-05-14T00:00:00.000Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--deployment-cert-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA KC Operator Deployment Certificate",
+      "description": "Self-signed Webmin/MiniServ deployment certificate. Present on all 117 operator hosts. The single highest-value cluster identifier. Validity 2023-05-09 to 2028-05-07. Subject: CN=*.a4-localhostfour.com, emailAddress=localhostfour@s208396.wholesaleinternet.net.",
+      "indicator_types": ["malicious-activity"],
+      "pattern": "[x509-certificate:hashes.'SHA-256' = 'a4fe2ef38b560fad6322d481863709e87cdb17bb82bfe56d375afbb5ce222067']",
+      "pattern_type": "stix",
+      "valid_from": "2023-05-09T00:00:00.000Z",
+      "valid_until": "2028-05-07T00:00:00.000Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--anchor-ip-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA KC Anchor Host IP",
+      "indicator_types": ["malicious-activity"],
+      "pattern": "[ipv4-addr:value = '173.208.194.203']",
+      "pattern_type": "stix",
+      "valid_from": "2023-10-03T00:00:00.000Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--backend-ips-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA KC Credential-Exfil Backend Tier IPs",
+      "description": "5 Dovecot-running hosts forming the credential-exfiltration backend. Highest-leverage takedown targets - disrupting these severs operator credential retrieval regardless of how many landing FQDNs are rotated.",
+      "indicator_types": ["malicious-activity"],
+      "pattern": "[ipv4-addr:value IN ('173.208.204.194', '173.208.204.195', '173.208.204.196', '173.208.204.197', '173.208.204.198')]",
+      "pattern_type": "stix",
+      "valid_from": "2026-03-05T00:00:00.000Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--tier2-emcoo-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA KC Tier-2 Lure Domain - emcoo-usa.com (Fresh Registration)",
+      "description": "Fresh-registration tier-2 lure domain. NameSilo registration 2025-10-09. PrivacyGuardian privacy. DigiCert Encryption Everywhere DV certs. Subdomain sessionauthfrontend.emcoo-usa.com mimics corporate SSO endpoint for high-credibility government targeting.",
+      "indicator_types": ["malicious-activity"],
+      "pattern": "[domain-name:value = 'emcoo-usa.com' OR domain-name:value MATCHES '.*\\.emcoo-usa\\.com']",
+      "pattern_type": "stix",
+      "valid_from": "2025-10-09T00:00:00.000Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--tier2-scrapbooking-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA KC Tier-2 Lure Domain - digitalscrapbookingfreebies.com (Aged-Domain Acquisition)",
+      "description": "Aged-domain acquisition tier-2 lure domain. 9 years legitimate cPanel + Let's Encrypt history (2016-2025). Operator takeover ~July 2025. December 2025 new Let's Encrypt certs with operator-deployed subdomains (beds, footboard, haushafin, locklear, nativems-mfl09093004). Active phishing observed via nativems-mfl09093004 subdomain. Highlights novel operator tradecraft for enterprise mail-filter reputation bypass.",
+      "indicator_types": ["malicious-activity"],
+      "pattern": "[domain-name:value = 'digitalscrapbookingfreebies.com' OR domain-name:value MATCHES '.*\\.digitalscrapbookingfreebies\\.com']",
+      "pattern_type": "stix",
+      "valid_from": "2025-07-01T00:00:00.000Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--kit-url-schema-link-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA Kit URL Parameter Schema - Link Variant",
+      "description": "URL parameter schema characteristic of Sneaky2FA kit family per Sekoia (January 2025).",
+      "indicator_types": ["malicious-activity"],
+      "pattern": "[url:value MATCHES '.*\\?link=[a-f0-9]+&tag=[a-f0-9]+&weight=\\d+&age=\\d+&brand=[a-z]+.*&fingerprint=[a-f0-9]+.*']",
+      "pattern_type": "stix",
+      "valid_from": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--kit-url-schema-space-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA Kit URL Parameter Schema - Space Variant",
+      "description": "URL parameter schema characteristic of Sneaky2FA kit family per Sekoia (January 2025).",
+      "indicator_types": ["malicious-activity"],
+      "pattern": "[url:value MATCHES '.*\\?space=[a-f0-9]+&map=[a-f0-9]+&layer=\\d+&projection=[a-z]+.*&nonce=[a-f0-9]+.*']",
+      "pattern_type": "stix",
+      "valid_from": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--outlook-themed-path-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA Outlook-Themed Kit URL Path",
+      "description": "Mixed-case Outlook-themed URL path /OuTl-FoLdEr-{token}. Used by Sneaky2FA and tradecraft-overlapping kit families. The mixed-case capitalization is a kit signature not used by legitimate Microsoft services.",
+      "indicator_types": ["malicious-activity"],
+      "pattern": "[url:value MATCHES '.*\\/OuTl-FoLdEr-[A-Za-z0-9]{30,50}']",
+      "pattern_type": "stix",
+      "valid_from": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--rdns-sibling-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Sneaky2FA KC Sibling-Cluster rDNS Identifiers",
+      "description": "Three rDNS strings on operator IPs serving as durable cluster identifiers. urlscan pivots on these names return ~250 historical operator parent zones across .top, .shop, and other TLDs.",
+      "indicator_types": ["malicious-activity"],
+      "pattern": "[domain-name:value IN ('nationaired.com', 'grolstackkill.com', 'headwaystate.com')]",
+      "pattern_type": "stix",
+      "valid_from": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--aitm-phishing-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Adversary-in-the-Middle Phishing",
+      "description": "AiTM phishing kit relays victim authentication through legitimate Microsoft 365 login endpoints, capturing session cookies and bypassing MFA. The kit acts as a transparent reverse proxy between the victim and login.microsoftonline.com.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "initial-access"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.002"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--aged-domain-001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "created_by_ref": "identity--analyst-001",
+      "name": "Aged-Domain Acquisition for Reputation Bypass",
+      "description": "Operator acquires aged legitimate domains (drop-catch or hijack) to bypass enterprise mail-filter reputation systems that weight domain age in classification decisions. Documented case: digitalscrapbookingfreebies.com with 9 years of legitimate cPanel + Let's Encrypt cert history before operator takeover ~July 2025.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "resource-development"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.001"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--001",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "intrusion-set--sneaky2fa-kc-001",
+      "target_ref": "malware--sneaky2fa-001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--002",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "intrusion-set--sneaky2fa-kc-001",
+      "target_ref": "infrastructure--anchor-host-001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--003",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "intrusion-set--sneaky2fa-kc-001",
+      "target_ref": "infrastructure--backend-tier-001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--004",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "intrusion-set--sneaky2fa-kc-001",
+      "target_ref": "infrastructure--landing-cluster-001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--005",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "intrusion-set--sneaky2fa-kc-001",
+      "target_ref": "attack-pattern--aitm-phishing-001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--006",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "intrusion-set--sneaky2fa-kc-001",
+      "target_ref": "attack-pattern--aged-domain-001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--007",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--deployment-cert-001",
+      "target_ref": "infrastructure--landing-cluster-001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--008",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--anchor-ip-001",
+      "target_ref": "infrastructure--anchor-host-001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--009",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--backend-ips-001",
+      "target_ref": "infrastructure--backend-tier-001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--010",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--kit-url-schema-link-001",
+      "target_ref": "malware--sneaky2fa-001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--011",
+      "created": "2026-05-14T00:00:00.000Z",
+      "modified": "2026-05-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--kit-url-schema-space-001",
+      "target_ref": "malware--sneaky2fa-001"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+# Snort/Suricata rules for Sneaky2FA Kansas City operator detection
+# Source: https://github.com/yankywilson/sneaky2fa-kc-2026
+# Reference: https://blog.sekoia.io/sneaky2fa-an-aitm-phishing-kit-distributed-via-telegram
+
+# === Kit URL parameter schemas ===
+
+alert tcp $HOME_NET any -> $EXTERNAL_NET 443 (
+  msg:"SNEAKY2FA - Kit URL parameter schema (link/tag/weight/age/brand/fingerprint)";
+  flow:to_server,established;
+  http_uri;
+  content:"link=", nocase;
+  content:"tag=", nocase, distance:0;
+  content:"weight=", nocase, distance:0;
+  content:"age=", nocase, distance:0;
+  content:"brand=", nocase, distance:0;
+  content:"fingerprint=", nocase, distance:0;
+  classtype:credential-theft;
+  reference:url,blog.sekoia.io/sneaky2fa-an-aitm-phishing-kit-distributed-via-telegram;
+  sid:1000001;
+  rev:1;
+)
+
+alert tcp $HOME_NET any -> $EXTERNAL_NET 443 (
+  msg:"SNEAKY2FA - Kit URL parameter schema (space/map/layer/projection/nonce)";
+  flow:to_server,established;
+  http_uri;
+  content:"space=", nocase;
+  content:"map=", nocase, distance:0;
+  content:"layer=", nocase, distance:0;
+  content:"projection=", nocase, distance:0;
+  content:"nonce=", nocase, distance:0;
+  classtype:credential-theft;
+  reference:url,blog.sekoia.io/sneaky2fa-an-aitm-phishing-kit-distributed-via-telegram;
+  sid:1000002;
+  rev:1;
+)
+
+# === Outlook-themed kit URL path ===
+
+alert tcp $HOME_NET any -> $EXTERNAL_NET 443 (
+  msg:"SNEAKY2FA - Outlook-themed kit URL path (/OuTl-FoLdEr-)";
+  flow:to_server,established;
+  http_uri;
+  content:"/OuTl-FoLdEr-", nocase;
+  classtype:credential-theft;
+  reference:url,blog.sekoia.io/sneaky2fa-an-aitm-phishing-kit-distributed-via-telegram;
+  sid:1000003;
+  rev:1;
+)
+
+# === Tier-2 lure domain DNS queries ===
+
+alert dns $HOME_NET any -> any any (
+  msg:"SNEAKY2FA KC - DNS query for tier-2 lure domain emcoo-usa.com";
+  dns.query;
+  content:"emcoo-usa.com"; nocase; endswith;
+  classtype:credential-theft;
+  sid:1000004;
+  rev:1;
+)
+
+alert dns $HOME_NET any -> any any (
+  msg:"SNEAKY2FA KC - DNS query for tier-2 lure domain digitalscrapbookingfreebies.com";
+  dns.query;
+  content:"digitalscrapbookingfreebies.com"; nocase; endswith;
+  classtype:credential-theft;
+  sid:1000005;
+  rev:1;
+)
+
+# === Credential-exfil backend tier direct contact ===
+
+alert ip $HOME_NET any -> [173.208.204.194,173.208.204.195,173.208.204.196,173.208.204.197,173.208.204.198] any (
+  msg:"SNEAKY2FA KC - Direct contact with credential-exfil backend tier";
+  classtype:credential-theft;
+  sid:1000006;
+  rev:1;
+)
+
+# Notes:
+# - SIDs 1000001+ are placeholders; use your own SID assignment scheme
+# - All rules use classtype:credential-theft; adjust to match your IDS classification taxonomy
+# - The URL parameter rules combine 6 substring matches each - low false-positive risk but high detection confidence
+# - Adjust HOME_NET and EXTERNAL_NET to your environment

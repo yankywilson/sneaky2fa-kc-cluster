@@ -1,0 +1,115 @@
+---
+title: Sneaky2FA Kit URL Parameter Schema
+id: 9e2a5e83-0001-4b00-9000-000000000001
+status: stable
+description: |
+  Detects URLs matching the Sneaky2FA kit URL parameter schemas documented
+  by Sekoia in January 2025. Two distinct schemas are observed; either
+  triggers high-confidence detection.
+references:
+  - https://blog.sekoia.io/sneaky2fa-an-aitm-phishing-kit-distributed-via-telegram
+author: Sneaky2FA KC Cluster Analysis
+date: 2026-05-14
+logsource:
+  category: proxy
+detection:
+  schema_link_pattern:
+    cs-uri-query|contains|all:
+      - 'link='
+      - 'tag='
+      - 'weight='
+      - 'age='
+      - 'brand='
+      - 'fingerprint='
+  schema_space_pattern:
+    cs-uri-query|contains|all:
+      - 'space='
+      - 'map='
+      - 'layer='
+      - 'projection='
+      - 'nonce='
+  condition: schema_link_pattern or schema_space_pattern
+falsepositives:
+  - Legitimate marketing/analytics URLs may share single parameter names but rarely the complete schema combination
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1566
+  - sneaky2fa
+---
+title: Sneaky2FA KC Cluster Parent-Zone Pattern in DNS Queries
+id: 9e2a5e83-0001-4b00-9000-000000000002
+status: experimental
+description: |
+  Detects DNS queries to parent zones matching the Sneaky2FA Kansas City
+  operator naming pattern - random 8-character consonant strings on cheap TLDs.
+  Combine with frequency analysis - operator FQDNs are queried at low volumes
+  per individual victim, but cluster activity shows tens to hundreds of
+  unique random-zone queries per day across an enterprise environment.
+references:
+  - https://github.com/yankywilson/sneaky2fa-kc-2026
+author: Sneaky2FA KC Cluster Analysis
+date: 2026-05-14
+logsource:
+  category: dns
+detection:
+  selection:
+    QueryName|re: '^[a-z]{2,5}\.[bcdfghjklmnpqrstvwxyz]{6,8}\.(top|shop|cyou|vu|icu|club|my|click|lol|cfd|pw|sbs|lat|site|xyz|cloud|uno|biz|beauty)$'
+  condition: selection
+falsepositives:
+  - Legitimate domains with all-consonant labels on cheap TLDs (uncommon but exists)
+  - Domain generation algorithms (DGAs) from other malware families on the same TLDs
+level: medium
+tags:
+  - attack.initial_access
+  - attack.t1566
+  - sneaky2fa
+---
+title: DNS Query to Sneaky2FA KC Tier-2 Lure Domain
+id: 9e2a5e83-0001-4b00-9000-000000000003
+status: stable
+description: |
+  Direct DNS query to operator-controlled tier-2 lure domains. These domains
+  use credible-sounding names and are deployed for higher-value targeting.
+references:
+  - https://github.com/yankywilson/sneaky2fa-kc-2026
+author: Sneaky2FA KC Cluster Analysis
+date: 2026-05-14
+logsource:
+  category: dns
+detection:
+  selection_emcoo:
+    QueryName|endswith: 'emcoo-usa.com'
+  selection_scrapbooking:
+    QueryName|endswith: 'digitalscrapbookingfreebies.com'
+  condition: selection_emcoo or selection_scrapbooking
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1566
+  - sneaky2fa
+---
+title: Outlook-Themed Phishing URL Path Pattern
+id: 9e2a5e83-0001-4b00-9000-000000000004
+status: stable
+description: |
+  Detects URL path /OuTl-FoLdEr-{token} characteristic of Sneaky2FA and
+  related AiTM kit families. The Outlook-themed path uses inconsistent
+  capitalization as a kit signature.
+references:
+  - https://blog.sekoia.io/sneaky2fa-an-aitm-phishing-kit-distributed-via-telegram
+author: Sneaky2FA KC Cluster Analysis
+date: 2026-05-14
+logsource:
+  category: proxy
+detection:
+  selection:
+    cs-uri-stem|contains: '/OuTl-FoLdEr-'
+  condition: selection
+falsepositives:
+  - None known - this exact mixed-case path pattern is not used by legitimate Microsoft services
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1566
+  - sneaky2fa

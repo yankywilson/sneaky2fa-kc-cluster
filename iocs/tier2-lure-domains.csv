@@ -1,0 +1,8 @@
+domain,registrar,acquisition_type,acquisition_date,first_observed_in_operator_use,subdomains,nameservers,target_sector,notes
+digitalscrapbookingfreebies.com,NameCheap,aged_domain_acquisition,~2025-07-01,2025-12,"beds, footboard, haushafin, locklear, nativems-mfl09093004",collins.ns.cloudflare.com + luke.ns.cloudflare.com,enterprise / Microsoft-themed,9 years legitimate cPanel history 2016-2025 (cPanel + Let's Encrypt certs); operator takeover ~July 2025 with GoDaddy certs replacing cPanel pattern; December 2025 new Let's Encrypt certs with operator subdomains. Furniture-theme subdomain wordlist suggests staged campaign not yet observed in active phishing.
+emcoo-usa.com,NameSilo,fresh_registration,2025-10-09,2025-10,sessionauthfrontend,collins.ns.cloudflare.com + luke.ns.cloudflare.com,US government (state agency),Fresh registration with PrivacyGuardian privacy. First cert issued 2025-10-10 day after registration. Bare-domain DigiCert Encryption Everywhere DV certs. sessionauthfrontend subdomain mimics corporate SSO endpoint for high-credibility gov targeting.
+# Both domains share Cloudflare Free-tier NS pair (same operator account)
+# Acquisition strategy interpretation:
+#   Fresh registrations: low-cost (~$10), used where subdomain provides plausibility
+#   Aged acquisitions: higher cost ($500-5000+), used for enterprise mail-filter bypass against age-weighted reputation systems
+# These are the only confirmed tier-2 domains in the analysis - others may exist that share the same NS pair but were not surfaced via the OSINT pivots used

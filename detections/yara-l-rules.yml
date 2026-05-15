@@ -1,0 +1,84 @@
+// YARA-L rules for Google Chronicle (Google Security Operations) detection
+// of Sneaky2FA Kansas City operator infrastructure.
+
+rule sneaky2fa_kit_url_parameter_schema_link {
+  meta:
+    author = "Sneaky2FA KC Cluster Analysis"
+    description = "Detect Sneaky2FA kit URLs using the link/tag/weight/age/brand/fingerprint parameter schema"
+    references = "https://blog.sekoia.io/sneaky2fa-an-aitm-phishing-kit-distributed-via-telegram"
+    severity = "High"
+    rule_id = "sneaky2fa-001"
+
+  events:
+    $e.network.http.url matches /\?link=[a-f0-9]+&tag=[a-f0-9]+&weight=\d+&age=\d+&brand=[a-z]+&build=[\d.]+&fingerprint=[a-f0-9]+/
+
+  condition:
+    $e
+}
+
+rule sneaky2fa_kit_url_parameter_schema_space {
+  meta:
+    author = "Sneaky2FA KC Cluster Analysis"
+    description = "Detect Sneaky2FA kit URLs using the space/map/layer/projection/nonce parameter schema"
+    references = "https://blog.sekoia.io/sneaky2fa-an-aitm-phishing-kit-distributed-via-telegram"
+    severity = "High"
+    rule_id = "sneaky2fa-002"
+
+  events:
+    $e.network.http.url matches /\?space=[a-f0-9]+&map=[a-f0-9]+&layer=\d+&projection=[a-z]+&synced=\d+&lib=[\d.]+&nonce=[a-f0-9]+/
+
+  condition:
+    $e
+}
+
+rule sneaky2fa_outlook_themed_url_path {
+  meta:
+    author = "Sneaky2FA KC Cluster Analysis"
+    description = "Detect Sneaky2FA Outlook-themed kit URL path pattern"
+    severity = "High"
+    rule_id = "sneaky2fa-003"
+
+  events:
+    $e.network.http.url matches /\/OuTl-FoLdEr-[A-Za-z0-9]{30,50}/
+
+  condition:
+    $e
+}
+
+rule sneaky2fa_kc_tier2_lure_domains {
+  meta:
+    author = "Sneaky2FA KC Cluster Analysis"
+    description = "Detect access to known Sneaky2FA KC operator tier-2 lure domains"
+    severity = "High"
+    rule_id = "sneaky2fa-004"
+
+  events:
+    $e.network.http.url contains "emcoo-usa.com" or
+    $e.network.http.url contains "digitalscrapbookingfreebies.com" or
+    $e.network.dns.questions.name = "emcoo-usa.com" or
+    $e.network.dns.questions.name ends with ".emcoo-usa.com" or
+    $e.network.dns.questions.name = "digitalscrapbookingfreebies.com" or
+    $e.network.dns.questions.name ends with ".digitalscrapbookingfreebies.com"
+
+  condition:
+    $e
+}
+
+rule sneaky2fa_kc_origin_ip_communication {
+  meta:
+    author = "Sneaky2FA KC Cluster Analysis"
+    description = "Detect direct communication to Sneaky2FA KC operator origin IPs (Dovecot backend tier)"
+    severity = "High"
+    rule_id = "sneaky2fa-005"
+    notes = "These 5 IPs are the credential-exfiltration backend tier - any direct contact from an enterprise endpoint is anomalous"
+
+  events:
+    $e.network.ip.destination = "173.208.204.194" or
+    $e.network.ip.destination = "173.208.204.195" or
+    $e.network.ip.destination = "173.208.204.196" or
+    $e.network.ip.destination = "173.208.204.197" or
+    $e.network.ip.destination = "173.208.204.198"
+
+  condition:
+    $e
+}

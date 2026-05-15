@@ -1,0 +1,19 @@
+sha256,filename_or_role,source_url_or_context,observed_date,notes
+9501b0466f4635adb1a253b1de2c917b7c8afe130cc55aaa3cd3e0e134314fd1,kit_html_response,solutionallianttechsystemssolutions.cascobgfwaylines.vu,2026-05-13,HTML returned by kit landing page
+99905f9f2b902f9d3c696981fa3ff14dc55516057ef9db915dd9d863eee6e628,kit_html_response,solutionallianttechsystemssolutions.cascobgfwaylines.vu,2026-05-13,HTML returned by kit landing page (variant)
+64674bb3115fdc61699693f22f948470c4aef710c2e1a5e167713bac00ce945c,kit_html_response,tradixyly.cfd,2026-05-13,HTML returned by kit landing page
+9390087be03539c3dbd8575d0e609b2ec673e350f52150508a0d4f50a18dd570,kit_javascript,tradixyly.cfd,2026-05-13,Kit JavaScript artifact
+f3ae743101c6ef57f895766fade8ea5afa4de7a3c24479233744db6833596099,kit_javascript,meetingchicagobridgeironcompanygroup.estmentbmjplan.vu,2026-05-13,Kit JavaScript artifact
+7f1f7bbe6e2c12f0876a70f9ea04994f3e8f6c938f76e38d1a984803d390c5d1,kit_json,nativems-mfl09093004.digitalscrapbookingfreebies.com,2026-05-13,Kit JSON config (tier-2 lure domain)
+511bdbccbc641e3491d9bb846d334c8d9e48d52037b459cf4fd9ee79c9ad29d3,kit_javascript,nativems-mfl09093004.digitalscrapbookingfreebies.com,2026-05-13,Kit JavaScript (tier-2 lure domain)
+4cdd70fca612281bcf930783e2ab97f99b55c5a279a37205a0ffe2b32bf7ded0,kit_html_response,globalgeneralcommunicationsolutions.crholdaings.vu,2026-05-13,HTML returned by kit landing page
+a9db8b7ea09ff58dae89aad97e508e16210a4a84e480a0e9a824416823ebb1e3,kit_json,globalgeneralcommunicationsolutions.crholdaings.vu,2026-05-13,Kit JSON config
+07aed628ac49167358dfb6b7e9f6bb5f4840017d54d41440e2847489ce8903f1,kit_javascript,globalgeneralcommunicationsolutions.crholdaings.vu,2026-05-13,Kit JavaScript artifact
+ae3a3deff7333683e2f4090cac2c3771f5d6ded36455d12531f5f0f63dbf6e73,pdf_lure_attachment,redacted_target_organization,2026-05-13,PDF attachment used as lure delivery. Filename pattern: ATT001_eCheckRun_{org}.pdf. Tagged: pdf-secudoc fingerprinting phishing
+3debc4f856116cbadd4c1a69285796c06f297d769db3e5ff217a0bfb81ded23f,msg_lure_email,redacted_enterprise_target,2026-05-13,Microsoft Outlook .msg file lure. Tagged: phishing fingerprinting sneaky2fa phishing-ml
+# Notes:
+# All hashes are SHA-256 of files captured by ANY.RUN sandbox during operator URL detonations
+# Hashes can be used in EDR/XDR rules to detect operator kit infrastructure regardless of which FQDN serves it
+# kit_html_response hashes may vary per-victim due to victim-email embedding; treat as moderate-confidence indicators
+# kit_javascript and kit_json hashes are more stable across victims and represent better detection targets
+# PDF and MSG lure hashes are confirmed lure delivery vehicles for the operator's campaigns

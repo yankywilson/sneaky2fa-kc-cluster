@@ -1,0 +1,16 @@
+ip,asn,provider,observed_date,role,notes
+104.21.17.57,13335,Cloudflare,2026-05-13,cloudflare_frontend,Shared anycast - do not block at L3
+172.67.222.176,13335,Cloudflare,2026-05-13,cloudflare_frontend,Shared anycast - do not block at L3
+188.114.96.3,13335,Cloudflare,2026-05-13,cloudflare_frontend,Shared anycast - do not block at L3
+188.114.97.3,13335,Cloudflare,2026-05-13,cloudflare_frontend,Shared anycast - do not block at L3
+188.114.96.11,13335,Cloudflare,2026-05-13,cloudflare_frontend,Shared anycast - do not block at L3
+188.114.97.11,13335,Cloudflare,2026-05-13,cloudflare_frontend,Shared anycast - do not block at L3
+172.67.198.88,13335,Cloudflare,2026-05-13,cloudflare_frontend,Shared anycast (emcoo-usa.com apex)
+104.21.90.90,13335,Cloudflare,2026-05-13,cloudflare_frontend,Shared anycast (emcoo-usa.com apex)
+104.21.65.142,13335,Cloudflare,2026-05-13,cloudflare_frontend,Shared anycast (digitalscrapbookingfreebies.com apex)
+2606:4700:3030::ac43:814c,13335,Cloudflare,2026-05-13,cloudflare_frontend_v6,IPv6 frontend for anchor host FQDN
+2606:4700:3034::6815:28f,13335,Cloudflare,2026-05-13,cloudflare_frontend_v6,IPv6 frontend for anchor host FQDN
+# IMPORTANT: Cloudflare frontend IPs are shared anycast addresses serving thousands of unrelated tenants.
+# These are documented for analytical reference only.
+# DO NOT BLOCK AT LAYER 3 - use domain-layer or DNS-layer blocking on operator FQDNs/parent zones instead.
+# Blocking these IPs at L3 will cause collateral damage to legitimate Cloudflare-fronted sites.
